@@ -1,0 +1,1 @@
+<?php include __DIR__ . '/../layouts/about_us/about.php'; ?>
