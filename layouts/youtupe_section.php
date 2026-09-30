@@ -507,7 +507,7 @@
 
             <!-- Live Card Viewport -->
             <div class="yt-live-card" data-aos="fade-right">
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/_sZ67e5ZsIs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/Nw5vssjyWho?si=rIt1JIS8W7Eh8NYv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 <div class="yt-live-badge">
                     <span class="pulse-dot"></span> LIVE
                 </div>
@@ -548,36 +548,36 @@
             <?php
             $videos = [
                 [
-                    'embed_id'  => 'vnna_EyJUaI',
+                    'embed_id'  => '6qV3mvVdlAU',
                     'duration'  => '',
                     'title'     => 'Sunday Reflection',
                     'tag'       => 'Reflection',
-                    'date'      => '30 Aug 2026',
+                    'date'      => '20 Sep 2026',
                     'views'     => '',
                 ],
                 [
-                    'embed_id'  => 'VOIYK7lqEZ8',
+                    'embed_id'  => 'EOQpOzqPuM8',
                     'duration'  => '',
-                    'title'     => '23.08.2026 | Sunday Reflection',
+                    'title'     => 'Sunday Reflection',
                     'tag'       => 'Reflection',
-                    'date'      => '23 Aug 2026',
+                    'date'      => '13 Sep 2026',
                     'views'     => '',
                 ],
                 [
-                   'embed_id'  => '8syEFjokSGI',
+                    'embed_id'  => 'UqHCF9wW0Do',
                     'duration'  => '',
-                    'title'     => '16.08.2026 | Sunday Reflection',
+                    'title'     => 'Sunday Reflection',
                     'tag'       => 'Reflection',
-                    'date'      => '16 Aug 2026',
+                    'date'      => '12 Sep 2026',
                     'views'     => '',
                 ],
                 [
-                  'embed_id'  => 'BDhIepUSrG8',
-                  'duration'  => '',
-                  'title'     => '15.08.2026 | Reflection',
-                  'tag'       => 'Reflection',
-                  'date'      => '15 Aug 2026',
-                  'views'     => '',
+                    'embed_id'  => '5nqputjpnXY',
+                    'duration'  => '',
+                    'title'     => 'Sunday Reflection',
+                    'tag'       => 'Reflection',
+                    'date'      => '11 Sep 2026',
+                    'views'     => '',
                 ],
             ];
             $delay = 0;

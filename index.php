@@ -241,6 +241,15 @@
         const $preloader = $('#church-logo-preloader');
         const $pageContent = $('#page-content');
 
+        // Dynamically compute the exact base directory path (works on localhost subfolders and live domain roots)
+        let currentPath = window.location.pathname;
+        if (currentPath.endsWith('.php')) {
+            currentPath = currentPath.substring(0, currentPath.lastIndexOf('/') + 1);
+        } else if (!currentPath.endsWith('/')) {
+            currentPath = currentPath + '/';
+        }
+        const basePath = currentPath;
+
         // --- Helper: Load a page via AJAX ---
         function loadPage(page, pushToHistory) {
             if (!page) page = 'home';
@@ -249,7 +258,9 @@
             $preloader.removeClass('loaded');
 
             setTimeout(function() {
-                $pageContent.load('pages/' + page + '.php', function(response, status) {
+                const targetUrl = basePath + 'pages/' + page + '.php';
+
+                $pageContent.load(targetUrl, function(response, status, xhr) {
                     if (status === 'error') {
                         $pageContent.html(
                             "<div style='padding:80px 20px; text-align:center;'><h3>Page Not Found</h3></div>"
@@ -259,8 +270,8 @@
                     // Update URL without reloading the page
                     if (pushToHistory) {
                         const newUrl = page === 'home'
-                            ? window.location.pathname
-                            : window.location.pathname + '?page=' + page;
+                            ? basePath
+                            : basePath + '?page=' + page;
                         history.pushState({ page: page }, '', newUrl);
                     }
 
@@ -293,7 +304,8 @@
         const initialPage = urlParams.get('page') || 'home';
 
         // Replace current history state so popstate works from first load
-        history.replaceState({ page: initialPage }, '', window.location.href);
+        const initialCleanUrl = initialPage === 'home' ? basePath : basePath + '?page=' + initialPage;
+        history.replaceState({ page: initialPage }, '', initialCleanUrl);
 
         // Set active nav link immediately (PHP already rendered the correct page)
         $('.nav-link').removeClass('active');
