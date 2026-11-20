@@ -34,7 +34,7 @@ require_once __DIR__ . '/../../includes/mailer.php';
 
 $to = 'shanmugapriya.jorimts@gmail.com,nirmalapaulraj@gmail.com,indianpassionists@gmail.com';
 // $to = 'shanmugapriya.jorimts@gmail.com,nirmalapaulraj@gmail.com';
-$emailSubject = '[CP Holy Mass Intention] Submission by ' . $name;
+$emailSubject = 'CP Holy Mass Intention Submission by ' . $name;
 
 $emailBody = '
 <!DOCTYPE html>

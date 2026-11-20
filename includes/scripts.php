@@ -1,8 +1,5 @@
 <script src="/assets/js/vendor/jquery-3.7.1.min.js"></script>
 <script src="/assets/js/vendor/bootstrap.min.js"></script>
-<script src="/assets/js/vendor/slick.min.js"></script>
-<script src="/assets/js/vendor/video.js"></script>
-<script src="/assets/js/vendor/jquery.countdown.min.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
 <!-- AOS -->

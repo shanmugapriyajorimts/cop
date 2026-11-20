@@ -1,3 +1,22 @@
+<?php
+// Handle AJAX SPA page requests securely through the main router
+if (isset($_GET['ajax_page'])) {
+    $requestedPage = trim($_GET['ajax_page'], " \t\n\r\0\x0B/");
+    if (empty($requestedPage) || !preg_match('/^[a-zA-Z0-9_\-\/]+$/', $requestedPage)) {
+        $requestedPage = 'home';
+    }
+
+    $pageFile = __DIR__ . '/pages/' . $requestedPage . '.php';
+
+    if (file_exists($pageFile)) {
+        include $pageFile;
+    } else {
+        http_response_code(404);
+        echo "<div style='padding:80px 20px; text-align:center;'><h3>Page Not Found</h3></div>";
+    }
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -233,13 +252,19 @@
 
     <!-- SCRIPTS (ALWAYS LAST) -->
     <?php include 'includes/scripts.php'; ?>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <!-- CLEAN CONSOLIDATED SPA & PRELOADER CONTROL RUNTIME -->
     <script>
     $(document).ready(function() {
         const $preloader = $('#church-logo-preloader');
         const $pageContent = $('#page-content');
+
+        // Dismiss preloader helper
+        function hidePreloader() {
+            if ($preloader.length && !$preloader.hasClass('loaded')) {
+                $preloader.addClass('loaded');
+            }
+        }
 
         // Dynamically compute the exact base directory path (works on localhost subfolders and live domain roots)
         let currentPath = window.location.pathname;
@@ -257,46 +282,43 @@
 
             $preloader.removeClass('loaded');
 
-            setTimeout(function() {
-                const targetUrl = basePath + 'pages/' + page + '.php';
+            const targetUrl = basePath + 'index.php?ajax_page=' + encodeURIComponent(page);
 
-                $pageContent.load(targetUrl, function(response, status, xhr) {
-                    if (status === 'error') {
-                        $pageContent.html(
-                            "<div style='padding:80px 20px; text-align:center;'><h3>Page Not Found</h3></div>"
-                        );
-                    }
+            $pageContent.load(targetUrl, function(response, status, xhr) {
+                if (status === 'error') {
+                    $pageContent.html(
+                        "<div style='padding:80px 20px; text-align:center;'><h3>Page Not Found</h3></div>"
+                    );
+                }
 
-                    // Update URL without reloading the page
-                    if (pushToHistory) {
-                        const newUrl = page === 'home'
-                            ? basePath
-                            : basePath + '?page=' + page;
-                        history.pushState({ page: page }, '', newUrl);
-                    }
+                // Update URL without reloading the page
+                if (pushToHistory) {
+                    const newUrl = page === 'home'
+                        ? basePath
+                        : basePath + '?page=' + page;
+                    history.pushState({ page: page }, '', newUrl);
+                }
 
-                    // Update active nav link
-                    $('.nav-link').removeClass('active');
-                    $('.nav-link[data-page="' + page + '"]').addClass('active');
+                // Update active nav link
+                $('.nav-link').removeClass('active');
+                $('.nav-link[data-page="' + page + '"]').addClass('active');
 
-                    // Scroll to top
-                    $('html, body').animate({ scrollTop: 0 }, 400);
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
 
-                    setTimeout(() => {
-                        $preloader.addClass('loaded');
-                        // Re-initialize and refresh AOS animations for newly injected HTML
-                        if (typeof AOS !== 'undefined') {
-                            AOS.init({
-                                duration: 1000,
-                                once: false,
-                                mirror: true,
-                                easing: 'ease-out-quad',
-                            });
-                            AOS.refresh();
-                        }
-                    }, 500);
-                });
-            }, 50);
+                hidePreloader();
+
+                // Re-initialize and refresh AOS animations for newly injected HTML
+                if (typeof AOS !== 'undefined') {
+                    AOS.init({
+                        duration: 800,
+                        once: false,
+                        mirror: true,
+                        easing: 'ease-out-quad',
+                    });
+                    AOS.refresh();
+                }
+            });
         }
 
         // --- 1. On initial load: read ?page= from URL ---
@@ -311,17 +333,9 @@
         $('.nav-link').removeClass('active');
         $('.nav-link[data-page="' + initialPage + '"]').addClass('active');
 
-        // --- 2. Handle preloader on initial window load ---
-        $(window).on('load', function() {
-            if ($preloader.length) {
-                setTimeout(() => { $preloader.addClass('loaded'); }, 600);
-            }
-        });
-
-        // Fallback
-        if (document.readyState === 'complete') {
-            setTimeout(() => { $preloader.addClass('loaded'); }, 600);
-        }
+        // --- 2. Handle preloader on initial load (fast fadeout, max 800ms) ---
+        $(window).on('load', hidePreloader);
+        setTimeout(hidePreloader, 800);
 
         // --- 3. Nav click handler ---
         $(document).on('click', '.nav-link', function(e) {

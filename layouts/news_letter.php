@@ -1,8 +1,8 @@
 <?php
-$nl_folder      = isset($nl_folder)      ? $nl_folder      : 'assets/images/news_latter/september2026';
-$nl_prefix      = isset($nl_prefix)      ? $nl_prefix      : 'Piano-September';
+$nl_folder      = isset($nl_folder)      ? $nl_folder      : 'assets/images/news_latter/October2026';
+$nl_prefix      = isset($nl_prefix)      ? $nl_prefix      : 'news';
 $nl_ext         = isset($nl_ext)         ? $nl_ext         : '.jpg';
-$nl_count       = isset($nl_count)       ? $nl_count       : 17;
+$nl_count       = isset($nl_count)       ? $nl_count       : 16;
 $nl_title       = isset($nl_title)       ? $nl_title       : 'PIANO';
 // $nl_subtitle    = isset($nl_subtitle)    ? $nl_subtitle    : 'Passionist India Activities News Outreach';
 $nl_instance_id = isset($nl_instance_id) ? $nl_instance_id : 'home';
@@ -10,11 +10,7 @@ $nl_show_view_more = isset($nl_show_view_more) ? $nl_show_view_more : true;
 $nl_desc        = isset($nl_desc)        ? $nl_desc        : 'Explore the latest editions of the PIANO Newsletter, featuring spiritual reflections, ministry updates, formation programs, events, and inspiring stories from our community. Stay informed and journey with us in faith and service.';
 ?>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap"
-    rel="stylesheet">
+
 
 <style>
 :root {
@@ -132,7 +128,7 @@ $nl_desc        = isset($nl_desc)        ? $nl_desc        : 'Explore the latest
 }
 
 .newsletter-swiper {
-    width: 50%;
+    width: 100%;
     max-width: 900px;
     position: relative;
     z-index: 1;
@@ -463,11 +459,11 @@ $nl_desc        = isset($nl_desc)        ? $nl_desc        : 'Explore the latest
 }
 
 .newsletter-swiper .swiper-button-prev {
-    left: -52px;
+    left: 12px;
 }
 
 .newsletter-swiper .swiper-button-next {
-    right: -52px;
+    right: 12px;
 }
 
 .newsletter-swiper .swiper-button-next svg,
@@ -641,7 +637,7 @@ $nl_desc        = isset($nl_desc)        ? $nl_desc        : 'Explore the latest
     
             <!-- View More Button -->
             <?php if ($nl_show_view_more): ?>
-           <div class="piano-btn-wrapper" id="drive_redirect_button">
+           <div class="piano-btn-wrapper" id="drive_redirect_button_<?php echo $nl_instance_id; ?>">
     <a href="javascript:void(0);" class="nav-link piano-view-more-btn">
         View Past Publications
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
@@ -652,36 +648,25 @@ $nl_desc        = isset($nl_desc)        ? $nl_desc        : 'Explore the latest
     </a>
 </div>
 
-<div class="piano-btn-wrapper" id="drive_redirect_button">
-    <!-- <a href="javascript:void(0);" class="nav-link piano-view-more-btn">
-        View Past Publications
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-             stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-    </a> -->
-</div>
-
 <script>
-document.getElementById("drive_redirect_button").addEventListener("click", function () {
+(function() {
+    var btn = document.getElementById("drive_redirect_button_<?php echo $nl_instance_id; ?>");
+    if (btn) {
+        btn.addEventListener("click", function () {
+            const params = new URLSearchParams(window.location.search);
+            const currentPage = params.get("page");
 
-    // Current URL la page parameter check pannum
-    const params = new URLSearchParams(window.location.search);
-    const currentPage = params.get("page");
-
-    if (currentPage === "news_events/news_events") {
-        // Google Drive open
-        window.open(
-            "https://drive.google.com/drive/folders/1irPwJnLUD1hpwzzT2pMphhZQcbOTjKq9?usp=sharing",
-            "_blank"
-        );
-    } else {
-        // Redirect to News & Events page
-        window.location.href = "?page=news_events/news_events";
+            if (currentPage === "news_events/news_events") {
+                window.open(
+                    "https://drive.google.com/drive/folders/1irPwJnLUD1hpwzzT2pMphhZQcbOTjKq9?usp=sharing",
+                    "_blank"
+                );
+            } else {
+                window.location.href = "?page=news_events/news_events";
+            }
+        });
     }
-
-});
+})();
 </script>
             <?php endif; ?>
         </div>
@@ -749,72 +734,92 @@ document.getElementById("drive_redirect_button").addEventListener("click", funct
 }
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
 
 <script>
 (function() {
-    var stageSelector = '#nl-stage-<?php echo $nl_instance_id; ?>';
-    var counterCurrent = document.querySelector(stageSelector + ' .slide-counter-current');
-    var counterTotal = document.querySelector(stageSelector + ' .slide-counter-total');
-    var totalSlides = document.querySelectorAll('.newsletter-swiper-<?php echo $nl_instance_id; ?> .swiper-slide').length;
-    if (counterTotal) {
-        counterTotal.textContent = String(totalSlides).padStart(2, '0');
-    }
-
-    function updateCounter(sw) {
-        if (!counterCurrent) return;
-        var spv = (typeof sw.params.slidesPerView === 'number') ? sw.params.slidesPerView : 1;
-        var activeIndex = sw.realIndex;
-        var startDisp = activeIndex + 1;
-        var endDisp = Math.min(activeIndex + spv, totalSlides);
-        counterCurrent.textContent = spv > 1 ?
-            (String(startDisp).padStart(2, '0') + '\u2013' + String(endDisp).padStart(2, '0')) :
-            String(startDisp).padStart(2, '0');
-    }
-
-    var swiper = new Swiper('.newsletter-swiper-<?php echo $nl_instance_id; ?>', {
-        loop: true,
-        speed: 900,
-        spaceBetween: 24,
-        slidesPerView: 1,
-        slidesPerGroup: 1,
-        autoHeight: true,
-
-        autoplay: {
-            delay: 5500,
-            disableOnInteraction: false
-        },
-
-        pagination: {
-            el: stageSelector + ' .swiper-pagination',
-            clickable: true
-        },
-
-        navigation: {
-            nextEl: stageSelector + ' .swiper-button-next',
-            prevEl: stageSelector + ' .swiper-button-prev'
-        },
-
-        breakpoints: {
-            769: {
-                slidesPerView: 2,
-                slidesPerGroup: 2,
-                spaceBetween: 24
-            }
-        },
-
-        on: {
-            init: function() {
-                updateCounter(this);
-            },
-            slideChange: function() {
-                updateCounter(this);
-            },
-            breakpoint: function() {
-                updateCounter(this);
-            }
+    function initSwiper() {
+        if (typeof Swiper === 'undefined') {
+            setTimeout(initSwiper, 50);
+            return;
         }
-    });
+
+        var stageSelector = '#nl-stage-<?php echo $nl_instance_id; ?>';
+        var stageEl = document.querySelector(stageSelector);
+        if (!stageEl) return;
+
+        var counterCurrent = stageEl.querySelector('.slide-counter-current');
+        var counterTotal = stageEl.querySelector('.slide-counter-total');
+        var totalSlides = document.querySelectorAll('.newsletter-swiper-<?php echo $nl_instance_id; ?> .swiper-slide').length;
+        if (counterTotal) {
+            counterTotal.textContent = String(totalSlides).padStart(2, '0');
+        }
+
+        function updateCounter(sw) {
+            if (!counterCurrent) return;
+            var spv = (typeof sw.params.slidesPerView === 'number') ? sw.params.slidesPerView : 1;
+            var activeIndex = sw.realIndex;
+            var startDisp = activeIndex + 1;
+            var endDisp = Math.min(activeIndex + spv, totalSlides);
+            counterCurrent.textContent = spv > 1 ?
+                (String(startDisp).padStart(2, '0') + '\u2013' + String(endDisp).padStart(2, '0')) :
+                String(startDisp).padStart(2, '0');
+        }
+
+        var swiper = new Swiper('.newsletter-swiper-<?php echo $nl_instance_id; ?>', {
+            loop: true,
+            speed: 900,
+            spaceBetween: 24,
+            slidesPerView: 1,
+            slidesPerGroup: 1,
+
+            autoplay: {
+                delay: 5500,
+                disableOnInteraction: false
+            },
+
+            pagination: {
+                el: stageSelector + ' .swiper-pagination',
+                clickable: true
+            },
+
+            navigation: {
+                nextEl: stageSelector + ' .swiper-button-next',
+                prevEl: stageSelector + ' .swiper-button-prev'
+            },
+
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                    slidesPerGroup: 2,
+                    spaceBetween: 24
+                }
+            },
+
+            on: {
+                init: function() {
+                    updateCounter(this);
+                },
+                slideChange: function() {
+                    updateCounter(this);
+                },
+                breakpoint: function() {
+                    updateCounter(this);
+                }
+            }
+        });
+
+        // Ensure counter is updated after swiper initialization
+        updateCounter(swiper);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSwiper);
+    } else {
+        initSwiper();
+    }
 })();
 
 /* ===== PIANO Lightbox Logic ===== */

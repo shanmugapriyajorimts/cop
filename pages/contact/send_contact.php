@@ -32,9 +32,9 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 // --- Email Configuration ---
 require_once __DIR__ . '/../../includes/mailer.php';
 
-//$to = 'indianpassionists@gmail.com,nirmalapaulraj@gmail.com,shanmugapriya.jorimts@gmail.com';
-$to = 'nirmalapaulraj@gmail.com,shanmugapriya.jorimts@gmail.com';
-$emailSubject = '[CP New Web Enquiry] ' . $name;
+$to = 'indianpassionists@gmail.com,nirmalapaulraj@gmail.com,shanmugapriya.jorimts@gmail.com';
+// $to = 'nirmalapaulraj@gmail.com,shanmugapriya.jorimts@gmail.com';
+$emailSubject = 'CP New Web Enquiry ' . $name;
 
 $emailBody = '
 <!DOCTYPE html>

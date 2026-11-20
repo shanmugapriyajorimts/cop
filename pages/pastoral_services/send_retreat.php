@@ -50,7 +50,7 @@ require_once __DIR__ . '/../../includes/mailer.php';
 // indianpassionists@gmail.com
 $to = 'shanmugapriya.jorimts@gmail.com,nirmalapaulraj@gmail.com,indianpassionists@gmail.com';
 $fullName = $first_name . ' ' . $last_name;
-$emailSubject = '[CP Retreat Enquiry] ' . $retreat_type . ' by ' . $fullName;
+$emailSubject = 'CP Retreat Enquiry ' . $retreat_type . ' by ' . $fullName;
 
 $emailBody = '
 <!DOCTYPE html>

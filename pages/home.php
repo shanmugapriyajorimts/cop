@@ -6,10 +6,10 @@
 <?php include __DIR__ . '/../layouts/services.php'; ?>
 <?php include __DIR__ . '/../layouts/our_leadership.php'; ?>
 <?php
-$nl_folder = 'assets/images/news_latter/september2026';
-$nl_prefix = 'Piano-September';
+$nl_folder = 'assets/images/news_latter/November2026';
+$nl_prefix = 'page_';
 $nl_ext = '.jpg';
-$nl_count = 17;
+$nl_count = 20;
 $nl_title = 'PIANO';
 $nl_instance_id = 'home';
 $nl_show_view_more = true;

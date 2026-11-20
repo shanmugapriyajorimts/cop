@@ -27,6 +27,7 @@ if ( ! function_exists( 'get_template_directory_uri' ) ) {
 $base_url         = get_template_directory_uri();
 $image_folder     = $base_url . '/assets/images/news_events/calendar/';
 $bulletin_folder  = $base_url . '/assets/images/bluitin/';
+$festal_folder    = $base_url . '/assets/images/news_events/FestalGreetings/';
 $currentMonthNum  = (int) date( 'n' );
 $currentYear      = date( 'Y' );
 
@@ -46,14 +47,8 @@ $months = [
 ];
 
 $bulletin_count = 40;
+$festal_count   = 11;
 ?>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
 <style>
 /* ============================================================
@@ -855,16 +850,72 @@ $bulletin_count = 40;
 </section>
 
 <!-- ============================================================
-     AUGUST PIANO SECTION (FIRST)
+     FESTAL GREETINGS SECTION (ABOVE PIANO)
+     ============================================================ */ -->
+<!-- <section class="bulletin-section festal-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <div class="eyebrow">
+                <span class="line"></span>
+                <span class="cross">†</span>
+                Solemnity of ST. Paul Of the Cross
+                <span class="cross">†</span>
+                <span class="line"></span>
+            </div>
+            <h2>Festal Greetings</h2>
+            <div class="divider">
+                <span class="bar"></span>
+                <span class="dot"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+
+        <div class="slider-wrapper" id="festalSlider">
+            <div class="slider-track" id="festalSliderTrack">
+                <?php for ( $i = 1; $i <= $festal_count; $i++ ) : 
+                    $img_path = $festal_folder . 'page' . $i . '.jpg';
+                ?>
+                <div class="slider-slide" data-index="<?php echo $i; ?>">
+                    <div class="slide-inner" onclick="openFestalLightbox(<?php echo $i; ?>)">
+                        <div class="piano-slide-hover-overlay">
+                            <div class="piano-slide-hover-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                View Full
+                            </div>
+                        </div>
+                        <img src="<?php echo esc_url( $img_path ); ?>" alt="Festal Greetings Page <?php echo $i; ?>" loading="lazy">
+                        <div class="slide-caption">
+                            <span class="slide-number">Page #<?php echo $i; ?></span>
+                            <button class="slide-view-btn" onclick="event.stopPropagation(); openFestalLightbox(<?php echo $i; ?>)">
+                                <i class="fa-regular fa-eye"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <?php endfor; ?>
+            </div>
+
+            <button class="slider-arrow prev" id="festalPrevArrow"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="slider-arrow next" id="festalNextArrow"><i class="fa-solid fa-chevron-right"></i></button>
+            <div class="slider-dots" id="festalSliderDots"></div>
+        </div>
+    </div>
+</section> -->
+
+<!-- ============================================================
+     OCTOBER PIANO SECTION (FIRST)
      ============================================================ */ -->
 <div style="padding-top: 0px;">
 <?php
-$nl_folder = 'assets/images/news_latter/august2026';
+$nl_folder = 'assets/images/news_latter/October2026';
 $nl_prefix = 'news';
 $nl_ext = '.jpg';
-$nl_count = 14;
+$nl_count = 16;
 $nl_title = 'PIANO';
-$nl_instance_id = 'august';
+$nl_instance_id = 'october';
 $nl_show_view_more = true;
 include __DIR__ . '/../news_letter.php';
 ?>
@@ -1035,6 +1086,8 @@ var assetFolderUrl = "<?php echo esc_url($image_folder); ?>";
 var calendarYearStr = "<?php echo esc_html($currentYear); ?>";
 var bulletinFolderUrl = "<?php echo esc_url($bulletin_folder); ?>";
 var totalBulletinsCount = <?php echo (int)$bulletin_count; ?>;
+var festalFolderUrl = "<?php echo esc_url($festal_folder); ?>";
+var totalFestalCount = <?php echo (int)$festal_count; ?>;
 
 var currentLightboxType = 'bulletin';
 var currentLightboxIndex = 1;
@@ -1055,6 +1108,14 @@ function openBulletinLightbox(index) {
     openModal();
 }
 
+// ----- Festal Greetings Modal -----
+function openFestalLightbox(index) {
+    currentLightboxType = 'festal';
+    currentLightboxIndex = index;
+    updateVpModalContent();
+    openModal();
+}
+
 function updateVpModalContent() {
     var targetImg = document.getElementById('vpModalTargetImg');
     var captionStrip = document.getElementById('vpModalCaptionStrip');
@@ -1062,6 +1123,10 @@ function updateVpModalContent() {
         targetImg.src = bulletinFolderUrl + currentLightboxIndex + '.jpg';
         targetImg.alt = "Bulletin #" + currentLightboxIndex;
         captionStrip.textContent = "Bulletin #" + currentLightboxIndex + " of " + totalBulletinsCount;
+    } else if (currentLightboxType === 'festal') {
+        targetImg.src = festalFolderUrl + 'page' + currentLightboxIndex + '.jpg';
+        targetImg.alt = "Festal Greetings Page #" + currentLightboxIndex;
+        captionStrip.textContent = "Festal Greetings - Page " + currentLightboxIndex + " of " + totalFestalCount;
     } else if (currentLightboxType === 'calendar') {
         var record = calendarMapData[currentLightboxIndex];
         if (record) {
@@ -1077,6 +1142,11 @@ function navigateVpModal(direction) {
         currentLightboxIndex += direction;
         if (currentLightboxIndex < 1) currentLightboxIndex = totalBulletinsCount;
         if (currentLightboxIndex > totalBulletinsCount) currentLightboxIndex = 1;
+        updateVpModalContent();
+    } else if (currentLightboxType === 'festal') {
+        currentLightboxIndex += direction;
+        if (currentLightboxIndex < 1) currentLightboxIndex = totalFestalCount;
+        if (currentLightboxIndex > totalFestalCount) currentLightboxIndex = 1;
         updateVpModalContent();
     } else if (currentLightboxType === 'calendar') {
         var validKeys = Object.keys(calendarMapData).map(Number);
@@ -1262,6 +1332,141 @@ document.addEventListener('keydown', function(e) {
     }, {
         passive: true
     });
+
+    startAutoPlay();
+})();
+
+// ----- FESTAL GREETINGS SLIDER (2 slides visible, responsive) -----
+(function() {
+    const track = document.getElementById('festalSliderTrack');
+    if (!track) return;
+    const slides = track.querySelectorAll('.slider-slide');
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+    let intervalId = null;
+    const delay = 4500;
+
+    const dotsContainer = document.getElementById('festalSliderDots');
+    const prevBtn = document.getElementById('festalPrevArrow');
+    const nextBtn = document.getElementById('festalNextArrow');
+    const sliderWrapper = document.getElementById('festalSlider');
+
+    function getVisibleCount() {
+        return window.innerWidth <= 768 ? 1 : 2;
+    }
+
+    function rebuildDots() {
+        const visible = getVisibleCount();
+        const dotCount = Math.ceil(totalSlides / visible);
+        if (dotsContainer) dotsContainer.innerHTML = '';
+
+        for (let i = 0; i < dotCount; i++) {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.dataset.index = i;
+            dot.addEventListener('click', function() {
+                goToSlide(parseInt(this.dataset.index) * visible);
+            });
+            if (dotsContainer) dotsContainer.appendChild(dot);
+        }
+
+        slides.forEach(slide => {
+            slide.style.flex = '0 0 ' + (100 / visible) + '%';
+        });
+
+        const maxStart = Math.max(0, totalSlides - visible);
+        if (currentIndex > maxStart) currentIndex = maxStart;
+        goToSlide(currentIndex);
+    }
+
+    function goToSlide(index) {
+        const visible = getVisibleCount();
+        const maxStart = Math.max(0, totalSlides - visible);
+
+        if (index < 0) index = maxStart;
+        if (index > maxStart) index = 0;
+
+        currentIndex = index;
+
+        const offset = (index * (100 / visible));
+        track.style.transform = 'translateX(-' + offset + '%)';
+
+        if (dotsContainer) {
+            const dots = dotsContainer.querySelectorAll('.dot');
+            const dotIndex = Math.floor(index / visible);
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === dotIndex);
+            });
+        }
+    }
+
+    function nextSlide() {
+        const visible = getVisibleCount();
+        goToSlide(currentIndex + visible);
+    }
+
+    function prevSlide() {
+        const visible = getVisibleCount();
+        goToSlide(currentIndex - visible);
+    }
+
+    function startAutoPlay() {
+        if (intervalId) clearInterval(intervalId);
+        intervalId = setInterval(nextSlide, delay);
+    }
+
+    function stopAutoPlay() {
+        if (intervalId) {
+            clearInterval(intervalId);
+            intervalId = null;
+        }
+    }
+
+    rebuildDots();
+    window.addEventListener('resize', rebuildDots);
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            nextSlide();
+            stopAutoPlay();
+            startAutoPlay();
+        });
+    }
+    if (prevBtn) {
+        prevBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            prevSlide();
+            stopAutoPlay();
+            startAutoPlay();
+        });
+    }
+
+    if (sliderWrapper) {
+        sliderWrapper.addEventListener('mouseenter', stopAutoPlay);
+        sliderWrapper.addEventListener('mouseleave', startAutoPlay);
+
+        let touchStartX = 0,
+            touchEndX = 0;
+        sliderWrapper.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }, {
+            passive: true
+        });
+        sliderWrapper.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+                stopAutoPlay();
+                startAutoPlay();
+            }
+        }, {
+            passive: true
+        });
+    }
 
     startAutoPlay();
 })();

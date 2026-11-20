@@ -380,8 +380,8 @@ header {
     <div class="hero-slider">
 
         <div class="slide active">
-            <video autoplay muted loop playsinline>
-                <source src="../assets/media/video/Church 01.mp4" type="video/mp4">
+            <video autoplay muted loop playsinline preload="metadata">
+                <source src="assets/media/video/Church 01.mp4" type="video/mp4">
             </video>
         </div>
 

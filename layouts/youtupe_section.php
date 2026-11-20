@@ -5,11 +5,6 @@
  */
 ?>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght=600;700&family=Poppins:wght=300;400;500;600;700&display=swap"
-    rel="stylesheet">
-
 <style>
 .yt-section {
     --navy: #14213d;
@@ -503,15 +498,15 @@
         </div>
 
         <!-- Hero row: Live video + New Subscription block -->
-        <div class="yt-hero-row">
+        <div class="yt-hero-row">       <!-- Live Card Viewport -->
+           
+<div class="yt-live-card" data-aos="fade-right">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/rDyZ8I1z5nw?si=-y2X7Lxs6aD_jTUm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="yt-live-badge">
+        <span class="pulse-dot"></span> LIVE
+    </div>
+</div>
 
-            <!-- Live Card Viewport -->
-            <div class="yt-live-card" data-aos="fade-right">
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/Nw5vssjyWho?si=rIt1JIS8W7Eh8NYv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                <div class="yt-live-badge">
-                    <span class="pulse-dot"></span> LIVE
-                </div>
-            </div>
 
             <!-- Restructured Subscription Box Module -->
             <div class="yt-event-card" data-aos="fade-left">
@@ -548,35 +543,35 @@
             <?php
             $videos = [
                 [
-                    'embed_id'  => '6qV3mvVdlAU',
+                    'embed_id'  => '5f5VZCc3mFk',
                     'duration'  => '',
-                    'title'     => 'Sunday Reflection',
-                    'tag'       => 'Reflection',
-                    'date'      => '20 Sep 2026',
+                    'title'     => '',
+                    'tag'       => '',
+                    'date'      => '15 Nov 2026',
+                    'views'     => '',
+                ],
+                   [
+                    'embed_id'  => 'BMplEpodIok',
+                    'duration'  => '',
+                    'title'     => '',
+                    'tag'       => '',
+                    'date'      => '8 Nov 2026',
+                    'views'     => '',
+                ],
+              [
+                    'embed_id'  => 'abb8fdLEt2A',
+                    'duration'  => '',
+                    'title'     => '',
+                    'tag'       => '',
+                    'date'      => '2 Nov 2026',
                     'views'     => '',
                 ],
                 [
-                    'embed_id'  => 'EOQpOzqPuM8',
+                    'embed_id'  => 'mazNCDWnkec',
                     'duration'  => '',
-                    'title'     => 'Sunday Reflection',
-                    'tag'       => 'Reflection',
-                    'date'      => '13 Sep 2026',
-                    'views'     => '',
-                ],
-                [
-                    'embed_id'  => 'UqHCF9wW0Do',
-                    'duration'  => '',
-                    'title'     => 'Sunday Reflection',
-                    'tag'       => 'Reflection',
-                    'date'      => '12 Sep 2026',
-                    'views'     => '',
-                ],
-                [
-                    'embed_id'  => '5nqputjpnXY',
-                    'duration'  => '',
-                    'title'     => 'Sunday Reflection',
-                    'tag'       => 'Reflection',
-                    'date'      => '11 Sep 2026',
+                    'title'     => '',
+                    'tag'       => '',
+                    'date'      => ' 25 Oct 2026',
                     'views'     => '',
                 ],
             ];

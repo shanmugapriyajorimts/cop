@@ -35,7 +35,7 @@ require_once __DIR__ . '/../../includes/mailer.php';
 $to = 'shanmugapriya.jorimts@gmail.com,nirmalapaulraj@gmail.com,indianpassionists@gmail.com';
 
 // $to = 'shanmugapriya.jorimts@gmail.com,nirmalapaulraj@gmail.com';
-$emailSubject = '[CP Prayer Request] Submission by ' . $name;
+$emailSubject = 'CP Prayer Request Submission by ' . $name;
 
 $emailBody = '
 <!DOCTYPE html>
