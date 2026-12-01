@@ -1,5 +1,5 @@
 <?php
-$nl_folder      = isset($nl_folder)      ? $nl_folder      : 'assets/images/news_latter/October2026';
+$nl_folder      = isset($nl_folder)      ? $nl_folder      : 'assets/images/news_letter/November2026';
 $nl_prefix      = isset($nl_prefix)      ? $nl_prefix      : 'news';
 $nl_ext         = isset($nl_ext)         ? $nl_ext         : '.jpg';
 $nl_count       = isset($nl_count)       ? $nl_count       : 16;

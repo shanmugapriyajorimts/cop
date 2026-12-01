@@ -498,11 +498,12 @@
         </div>
 
         <!-- Hero row: Live video + New Subscription block -->
-        <div class="yt-hero-row">       <!-- Live Card Viewport -->
+        <div class="yt-hero-row">
+            
+        <!-- Live Card Viewport -->
            
 <div class="yt-live-card" data-aos="fade-right">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/rDyZ8I1z5nw?si=-y2X7Lxs6aD_jTUm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <div class="yt-live-badge">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/csc9fv4nXLA?si=3TxdDiDDO6Cyov2F" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="yt-live-badge">
         <span class="pulse-dot"></span> LIVE
     </div>
 </div>
@@ -543,6 +544,14 @@
             <?php
             $videos = [
                 [
+                    'embed_id'  => 'rDyZ8I1z5nw',
+                    'duration'  => '',
+                    'title'     => '',
+                    'tag'       => '',
+                    'date'      => '22 Nov 2026',
+                    'views'     => '',
+                ],
+                   [
                     'embed_id'  => '5f5VZCc3mFk',
                     'duration'  => '',
                     'title'     => '',
@@ -550,7 +559,7 @@
                     'date'      => '15 Nov 2026',
                     'views'     => '',
                 ],
-                   [
+              [
                     'embed_id'  => 'BMplEpodIok',
                     'duration'  => '',
                     'title'     => '',
@@ -558,20 +567,12 @@
                     'date'      => '8 Nov 2026',
                     'views'     => '',
                 ],
-              [
+                [
                     'embed_id'  => 'abb8fdLEt2A',
                     'duration'  => '',
                     'title'     => '',
                     'tag'       => '',
                     'date'      => '2 Nov 2026',
-                    'views'     => '',
-                ],
-                [
-                    'embed_id'  => 'mazNCDWnkec',
-                    'duration'  => '',
-                    'title'     => '',
-                    'tag'       => '',
-                    'date'      => ' 25 Oct 2026',
                     'views'     => '',
                 ],
             ];

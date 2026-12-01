@@ -6,7 +6,7 @@
 <?php include __DIR__ . '/../layouts/services.php'; ?>
 <?php include __DIR__ . '/../layouts/our_leadership.php'; ?>
 <?php
-$nl_folder = 'assets/images/news_latter/November2026';
+$nl_folder = 'assets/images/news_letter/December2026';
 $nl_prefix = 'page_';
 $nl_ext = '.jpg';
 $nl_count = 20;

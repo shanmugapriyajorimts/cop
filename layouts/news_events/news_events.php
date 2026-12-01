@@ -906,16 +906,16 @@ $festal_count   = 11;
 </section> -->
 
 <!-- ============================================================
-     OCTOBER PIANO SECTION (FIRST)
+     NOVEMBER PIANO SECTION (FIRST)
      ============================================================ */ -->
 <div style="padding-top: 0px;">
 <?php
-$nl_folder = 'assets/images/news_latter/October2026';
-$nl_prefix = 'news';
+$nl_folder = 'assets/images/news_letter/November2026';
+$nl_prefix = 'page_';
 $nl_ext = '.jpg';
-$nl_count = 16;
+$nl_count = 20;
 $nl_title = 'PIANO';
-$nl_instance_id = 'october';
+$nl_instance_id = 'November';
 $nl_show_view_more = true;
 include __DIR__ . '/../news_letter.php';
 ?>

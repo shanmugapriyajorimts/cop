@@ -35,7 +35,7 @@
     transition: opacity 1.2s ease-in-out;
     overflow: hidden;
 }
-
+   
 .hero-slider .slide.active {
     opacity: 1; 
 }

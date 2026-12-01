@@ -352,15 +352,15 @@
 .story-content .story-text .story-highlights .highlight-item .label {
     font-size: 14px;
     font-family: 'Playfair Display', serif;
-    color: var(--vp-gray-text);
+    color: #0c0c0d;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     padding-top: 10px;
 }
 
 /* ============================================================
-   TIMELINE SECTION
-   ============================================================ */
+   TIMELINE SECTIO
+============================================================ */
 .history-timeline {
     background: var(--vp-cream-bg);
     padding: 40px 0;

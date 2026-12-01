@@ -44,12 +44,12 @@
 .about-wrapper h1,
 .about-wrapper h2,
 .about-wrapper h3 {
-    font-family: 'Playfair Display', serif;
+ font-family: 'Playfair Display', serif;
 }
 
 /* ============================================================
    TITLE BANNER (shared)
-   ============================================================ */
+============================================================ */
 .title-banner {
     padding: 60px 0;
     text-align: center;
@@ -874,7 +874,7 @@
                         <span class="stat-label">Formation Houses</span>
                     </div>
                     <div class="leader-stat-item">
-                        <span class="stat-num">4 yearsyt</span>
+                        <span class="stat-num">4 years</span>
                         <span class="stat-label">Leadership Term</span>
                     </div>
                     <div class="leader-stat-item">
